@@ -5,6 +5,7 @@ import { useFavoritesStore } from "@/app/stores/favoritesStore";
 //import "@/app/components/movie/MovieCard.css";
 import "@/components/movie/MovieCard.css"
 //import "@/components/movie/"
+import Image from 'next/image'
 
 import type { Movie, MovieDetails } from "tmdb-ts";
 import { FavButton2 } from "../shared/FavButton2";
@@ -66,10 +67,11 @@ export function MovieCard({
               className="movie-card__img"
               src={posterUrl(poster_path)}
               alt={`Постер фильма «${title}»`}
-              loading="lazy"
+              //loading="lazy"
               // width={260}
               // width={"100%"}
-              height={340}
+              //height={340}
+              //width={500}
             />
           </Link>
         ) : (

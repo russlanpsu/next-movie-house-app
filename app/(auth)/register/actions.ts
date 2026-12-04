@@ -4,8 +4,8 @@ import bcrypt from "bcryptjs"
 import { prisma } from "@/lib/prisma"
 
 import { AuthError } from "next-auth"
-import { signIn } from "@/lib/auth"
-import { Prisma } from "../generated/prisma/client"
+import { signIn } from "@/lib/auth/auth"
+import { Prisma } from "../../generated/prisma/client"
 // import { Prisma } from "@prisma/client/extension"
 
 export async function register(

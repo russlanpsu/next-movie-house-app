@@ -1,6 +1,7 @@
 import type { AppendToResponse, MovieDetails } from 'tmdb-ts';
 import styles from './MovieDetails.module.css';
 import Link from 'next/link';
+import Image from 'next/image'
 // import { FavButton } from './FavButton';
 // import { useFavoritesStore } from '../stores/favoritesStore';
 // import { FavButton2 } from './FavButton2';
@@ -73,10 +74,12 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
         {/* Постер + основная информация */}
         <div className={styles.mainInfo}>
           {poster_path && (
-            <img
+            <Image
               className={styles.poster}
               src={`${IMAGE_BASE}/w500${poster_path}`}
               alt={`Постер фильма ${title}`}
+              width={500}
+              height={320}
             />
           )}
 
@@ -191,11 +194,13 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
                 <li key={actor.id} className={styles.castItem}>
                   {actor.profile_path ? (
                     <Link href={`/persons/${actor.id}`}>
-                      <img
+                      <Image
                         className={styles.castPhoto}
                         src={`${IMAGE_BASE}/w185${actor.profile_path}`}
                         alt={actor.name}
                         loading="lazy"
+                        width={185}
+                        height={20}
                       />
                     </Link>
                   ) : (
@@ -235,11 +240,13 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
               {production_companies.map((company) => (
                 <li key={company.id}>
                   {company.logo_path && (
-                    <img
+                    <Image
                       className={styles.companyLogo}
                       src={`${IMAGE_BASE}/w92${company.logo_path}`}
                       alt={company.name}
                       loading="lazy"
+                      width={92}
+                      height={20}
                     />
                   )}
                   <span>{company.name}</span>

@@ -2,6 +2,7 @@ import GitHub from 'next-auth/providers/github'
 import Google from "next-auth/providers/google"
 import Credentials from "next-auth/providers/credentials"
 import type { NextAuthConfig } from 'next-auth'
+import { PROTECTED_ROUTES } from './protected.routes'
 
 // Поля формы email/пароль. Используются и здесь, и в lib/auth.ts
 export const credentialsFields = {
@@ -15,16 +16,12 @@ export default {
   },
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
+      const path = nextUrl.pathname;
       const isLoggedIn = !!auth?.user;
-      // Определите защищаемые пути, например /dashboard и /profile
-      const isProtected =
-        nextUrl.pathname.startsWith("/dashboard") ||
-        nextUrl.pathname.startsWith("/profile");
+      
+      const isProtected = PROTECTED_ROUTES.some(r => path.startsWith(r));
 
-      if (isProtected) {
-        if (isLoggedIn) return true;
-        return false; // неавторизованные перенаправляются на страницу входа
-      }
+      if (isProtected) return isLoggedIn;
       return true; // остальные страницы доступны
     },
     // user и account есть только в момент входа — сохраняем нужное в токен

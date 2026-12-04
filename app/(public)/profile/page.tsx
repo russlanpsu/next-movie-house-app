@@ -1,6 +1,6 @@
 import { SignOut } from "@/components/auth-components";
 import { SayHiButton } from "@/components/say-hi-button";
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 

@@ -1,6 +1,6 @@
 "use client"
 import { useMemo, useState } from "react";
-
+import Image from 'next/image';
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
@@ -69,12 +69,14 @@ export default function LightboxGallery({
             aria-label={`Открыть изображение ${i + 1} из ${images.length}`}
             className={`shrink-0 snap-start cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${itemClassName}`}
           >
-            <img
+            <Image
               src={image.thumbnailUrl}
               alt={images.length > 1 ? `${alt} ${i + 1}` : alt}
               loading="lazy"
               draggable={false}
               className={`block ${imageClassName}`}
+              width={480}
+              height={360}
             />
           </button>
         ))}

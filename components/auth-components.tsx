@@ -1,5 +1,5 @@
 import { logout } from "@/app/actions"
-import { signIn, signOut } from "@/lib/auth"
+import { signIn, signOut } from "@/lib/auth/auth"
 
 export function SignIn({ provider }: { provider?: string }) {
   return (
