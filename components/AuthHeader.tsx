@@ -32,12 +32,11 @@ export const AuthHeader = async () => {
   const routes = isAuthenticated
     ? Object.values(ROUTES)
     : Object.values(ROUTES).filter(x => !protectedRoutes.includes(x));
-  console.log(routes);
+  
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-4 md:py-3">
-          {/* Brand */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-4 md:py-3">          
           <Link
             href="/"
             className="flex items-center gap-2 text-xl font-bold tracking-tight text-white"
@@ -48,8 +47,7 @@ export const AuthHeader = async () => {
 
           {/* Desktop navigation */}
           <div className="md:flex md:items-center gap-6">
-            <div className="flex gap-4 text-sm font-medium text-neutral-300">
-              {/* Пункты меню builds динамически из защищённых маршрутов */}
+            <div className="flex gap-4 text-sm font-medium text-neutral-300">              
               {routes.map((route) => (
                 <Link
                   key={route}

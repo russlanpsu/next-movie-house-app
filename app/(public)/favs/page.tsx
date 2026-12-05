@@ -1,15 +1,12 @@
 "use client" 
 import { useQuery } from '@tanstack/react-query';
-//import { Link } from 'react-router-dom';
 import type {  MovieDetails } from 'tmdb-ts';
-//import { tmdb } from '../api/tmdb/client';
-//import { MovieCard } from '../components/MovieCard';
 import { useFavoritesStore } from '../../stores/favoritesStore';
 import './FavoritesPage.css';
 import { motion, AnimatePresence } from 'motion/react';
-import { tmdb } from '@/lib/tmdb/client';
 import Link from 'next/link';
 import { MovieCard } from '@/components/movie/MovieCard';
+import { tmdbProxy } from '@/lib/tmdb/proxyClient';
 
 export function FavoritesPage() {
   // Подписка на список ID из Zustand (он сам читает/пишет localStorage через persist)
@@ -27,7 +24,7 @@ export function FavoritesPage() {
 
     queryFn: async ()  => {
       const results = await Promise.allSettled(
-        favorites.map((id) => tmdb.movies.details(id))
+        favorites.map((id) => tmdbProxy.movies.details(id))
       );
 
       return results

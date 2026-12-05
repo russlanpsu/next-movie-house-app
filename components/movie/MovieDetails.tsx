@@ -2,6 +2,7 @@ import type { AppendToResponse, MovieDetails } from 'tmdb-ts';
 import styles from './MovieDetails.module.css';
 import Link from 'next/link';
 import Image from 'next/image'
+import { backdropUrl, posterUrl, profileUrl, stillUrl } from '@/lib/tmdb/images';
 // import { FavButton } from './FavButton';
 // import { useFavoritesStore } from '../stores/favoritesStore';
 // import { FavButton2 } from './FavButton2';
@@ -11,7 +12,7 @@ export interface MovieDetailsProps {
 }
 
 // Базовый URL для изображений TMDB
-const IMAGE_BASE = 'https://ancient-dream-2e3d.ruslanpsu.workers.dev/t/p';
+//const IMAGE_BASE = 'https://ancient-dream-2e3d.ruslanpsu.workers.dev/t/p';
 
 function formatMoney(amount: number): string {
   return new Intl.NumberFormat('en-US', {
@@ -64,7 +65,8 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
       {backdrop_path && (
         <div
           className={styles.backdrop}
-          style={{ backgroundImage: `url(${IMAGE_BASE}/w1280${backdrop_path})` }}
+          /* style={{ backgroundImage: `url(${IMAGE_BASE}/w1280${backdrop_path})` }} */
+          style={{ backgroundImage: `url(${backdropUrl(backdrop_path)})` }}
         >
           <div className={styles.backdropOverlay} />
         </div>
@@ -76,7 +78,8 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
           {poster_path && (
             <Image
               className={styles.poster}
-              src={`${IMAGE_BASE}/w500${poster_path}`}
+              /* src={`${IMAGE_BASE}/w500${poster_path}`} */
+              src={`${posterUrl(poster_path)}`}
               alt={`Постер фильма ${title}`}
               width={500}
               height={320}
@@ -196,7 +199,8 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
                     <Link href={`/persons/${actor.id}`}>
                       <Image
                         className={styles.castPhoto}
-                        src={`${IMAGE_BASE}/w185${actor.profile_path}`}
+                        /* src={`${IMAGE_BASE}/w185${actor.profile_path}`} */
+                        src={`${profileUrl(actor.profile_path)}`}
                         alt={actor.name}
                         loading="lazy"
                         width={185}
@@ -242,7 +246,8 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
                   {company.logo_path && (
                     <Image
                       className={styles.companyLogo}
-                      src={`${IMAGE_BASE}/w92${company.logo_path}`}
+                      /* src={`${IMAGE_BASE}/w92${company.logo_path}`} */
+                      src={`${stillUrl(company.logo_path, 'w92')}`}
                       alt={company.name}
                       loading="lazy"
                       width={92}

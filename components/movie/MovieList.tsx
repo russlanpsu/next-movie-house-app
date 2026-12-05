@@ -1,12 +1,14 @@
 "use client"
 import { useIntersectionObserver } from "@/app/hooks/useIntersectionObserver";
 import { useFavoritesStore } from "@/app/stores/favoritesStore";
-import { tmdb } from "@/lib/tmdb/client";
+//import { tmdb } from "@/lib/tmdb/client";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Genre, Movie } from "tmdb-ts";
 import { Genres } from "tmdb-ts/dist/endpoints/genre";
 import { MovieCard } from "./MovieCard";
+import { tmdb } from "@/lib/tmdb/client";
+import { tmdbProxy } from "@/lib/tmdb/proxyClient";
 //import "@/components/movie/MovieList"
 
 type MovieListProps = {
@@ -24,7 +26,7 @@ export function MovieList({genres}: MovieListProps){
 
   } = useInfiniteQuery({
     queryKey: ["popularMovies"],
-    queryFn: ({ pageParam }) => tmdb.movies.popular({ page: pageParam }),
+    queryFn: ({ pageParam }) => tmdbProxy.movies.popular({ page: pageParam }),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
       const nextPage = allPages.length + 1;
@@ -73,7 +75,7 @@ export function MovieList({genres}: MovieListProps){
 
       {error && <div className="error-message">{error.message}</div>}
 
-      {(isLoading  )&& <p>Загрузка фильмов...</p>}
+      {/* {(isLoading  )&& <p>Загрузка фильмов...</p>} */}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[16px]">
         {uniqueMovies.map(movie =>
           <MovieCard

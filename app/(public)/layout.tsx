@@ -32,7 +32,9 @@ export default function RootLayout({
       {/* <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       > */}
-      <body className="flex min-h-screen flex-col">
+      <body 
+        // className="flex min-h-screen flex-col"
+      >
         <AuthHeader/>
         <main className="flex-1 w-full max-w-[1200px] mx-auto p-4">
           <Providers>{children}</Providers>
