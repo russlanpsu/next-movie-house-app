@@ -51,7 +51,7 @@ export function MovieList({genres/* , favIds */}: MovieListProps){
     rootMargin: "200px",
   });
 
-  const {favorites, toggleFavorite} = useFavoritesStore();
+  const {favorites, toggleFavorite, isFavorite} = useFavoritesStore();
 
   /* useEffect(() => {
     // Проверяем, что триггер виден, есть следующая страница и загрузка не идет
@@ -88,8 +88,9 @@ export function MovieList({genres/* , favIds */}: MovieListProps){
                 return genre ? [genre] : [];
               })
             }}
-            onToggleFavorite={toggleFavorite}
-            isFavorite={favorites.includes(movie.id)}
+            onToggleFavorite={() => toggleFavorite(movie.id)}
+            //isFavorite={favorites.includes(movie.id)}
+            isFavorite={isFavorite(movie.id)}
           />
         )}
       </div>

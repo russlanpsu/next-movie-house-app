@@ -2,9 +2,16 @@ import { getFavorites } from "@/app/favorites/actions";
 import { useFavoritesStore } from "@/app/stores/favoritesStore";
 import { MovieList } from "@/components/movie/MovieList";
 import { tmdb } from "@/lib/tmdb/client";
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
 
 export default async function MoviesPage(){
+  const queryClient = new QueryClient();
+  await queryClient.prefetchQuery({
+    queryKey: ['favorites'],
+    queryFn: () => getFavorites(),
+  })
+
   let result;
   // let favIds = [];
   
@@ -15,6 +22,8 @@ export default async function MoviesPage(){
     notFound();
   }
   return (
-    <MovieList genres={result.genres} /* favIds={favorites} *//>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <MovieList genres={result.genres} /* favIds={favorites} *//>
+    </HydrationBoundary>
   )
 }
