@@ -1,5 +1,5 @@
 // app/favorites/page.tsx
-import { getFavorites } from '@/app/favorites/actions'
+import { getFavoriteIds, getFavorites } from '@/app/favorites/actions'
 import FavoritesList from '@/components/movie/FavoriteList'
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 //import { fetchFavoriteMovies } from '@/lib/api'
@@ -8,9 +8,15 @@ import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query
 export default async function FavoritesPage() {
   const queryClient = new QueryClient()
 
-  // Предзагружаем данные на сервере
+  // Предзагружаем ID любимых фильмов на сервере (для состояния кнопок)
   await queryClient.prefetchQuery({
     queryKey: ['favorites'],
+    queryFn: () => getFavoriteIds(),
+  })
+
+  // Предзагружаем детали фильмов на сервере (для отображения карточек)
+  await queryClient.prefetchQuery({
+    queryKey: ['favoriteMovies'],
     queryFn: () => getFavorites(),
   })
 

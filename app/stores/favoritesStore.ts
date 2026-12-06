@@ -51,6 +51,7 @@ export function useFavoritesStore() {
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["favorites"] })
+      queryClient.invalidateQueries({ queryKey: ["favoriteMovies"] })
     },
   })
 
