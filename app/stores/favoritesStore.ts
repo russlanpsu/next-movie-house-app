@@ -16,7 +16,7 @@ export function useFavoritesStore() {
   // Кэш хранит только ID любимых фильмов — оптимистичные обновления работают корректно и мгновенно
   const query = useQuery({
     queryKey: ["favorites"],
-    queryFn: getFavoriteIds,
+    queryFn: () => getFavoriteIds(),
     enabled: !!userId,
   })
 

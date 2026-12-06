@@ -15,7 +15,7 @@ export default function FavoritesList() {
 
   const { data: movies, isLoading, error } = useQuery({
     queryKey: ["favoriteMovies"],
-    queryFn: getFavorites,
+    queryFn: () => getFavorites(),
   });
 
   if (isLoading) {

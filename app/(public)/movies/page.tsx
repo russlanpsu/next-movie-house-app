@@ -1,4 +1,4 @@
-import { getFavorites } from "@/app/favorites/actions";
+import { getFavoriteIds } from "@/app/favorites/actions";
 import { useFavoritesStore } from "@/app/stores/favoritesStore";
 import { MovieList } from "@/components/movie/MovieList";
 import { tmdb } from "@/lib/tmdb/client";
@@ -9,7 +9,7 @@ export default async function MoviesPage(){
   const queryClient = new QueryClient();
   await queryClient.prefetchQuery({
     queryKey: ['favorites'],
-    queryFn: () => getFavorites(),
+    queryFn: () => getFavoriteIds(),
   })
 
   let result;
