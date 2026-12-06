@@ -4,14 +4,13 @@
 import { useSession } from "next-auth/react"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { getFavoriteIds, toggleFavorite } from "@/app/favorites/actions"
-//import { useRouter } from "next/navigation"
+import { MovieDetails } from "tmdb-ts"
 
 
 export function useFavoritesStore() {
   const { data: session } = useSession()
   const userId = session?.user?.id
-  const queryClient = useQueryClient()
-  //const router = useRouter()
+  const queryClient = useQueryClient()  
 
   // Кэш хранит только ID любимых фильмов — оптимистичные обновления работают корректно и мгновенно
   const query = useQuery({
@@ -30,8 +29,11 @@ export function useFavoritesStore() {
   const mutation = useMutation({
     mutationFn: (movieId: number) => toggleFavorite(movieId),
     onMutate: (movieId) => {
-      // Сохранить снимок для отката при ошибке
-      const previous = queryClient.getQueryData<number[]>(["favorites"])
+      // Сохранить снимки для отката при ошибке
+      const previousFavorites = queryClient.getQueryData<number[]>(["favorites"])
+      const previousFavoriteMovies = queryClient.getQueryData<MovieDetails[]>([
+        "favoriteMovies",
+      ])
 
       // Оптимистично переключаем ID в кэше: добавляем, если нет, удаляем, если есть
       queryClient.setQueryData<number[]>(["favorites"], (old) =>
@@ -42,11 +44,22 @@ export function useFavoritesStore() {
           : [movieId]
       )
 
-      return { previous }
+      // Оптимистично удаляем фильм из кэша деталей фильмов — карточка исчезает мгновенно
+      queryClient.setQueryData<MovieDetails[]>(["favoriteMovies"], (old) =>
+        old ? old.filter((movie) => movie.id !== movieId) : old
+      )
+
+      return { previousFavorites, previousFavoriteMovies }
     },
     onError: (_err, _movieId, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(["favorites"], context.previous)
+      if (context?.previousFavorites) {
+        queryClient.setQueryData(["favorites"], context.previousFavorites)
+      }
+      if (context?.previousFavoriteMovies) {
+        queryClient.setQueryData(
+          ["favoriteMovies"],
+          context.previousFavoriteMovies
+        )
       }
     },
     onSettled: () => {

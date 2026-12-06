@@ -1,6 +1,7 @@
 // app/favorites/FavoritesList.tsx
 'use client'
 
+import { AnimatePresence, motion } from "motion/react";
 import { useFavoritesStore } from "@/app/stores/favoritesStore";
 import { useQuery } from "@tanstack/react-query";
 import { getFavorites } from "@/app/favorites/actions";
@@ -42,15 +43,25 @@ export default function FavoritesList() {
   
         {/* {(isLoading  )&& <p>Загрузка фильмов...</p>} */}
         <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[16px]">
-          {movies.map(movie =>
-            <MovieCard
-              key={movie.id}
-              movie={movie}
-              onToggleFavorite={() => toggleFavorite(movie.id)}
-              //isFavorite={favorites.includes(movie.id)}
-              isFavorite={isFavorite(movie.id)}
-            />
-          )}
+          <AnimatePresence>
+            {movies.map(movie =>
+              <motion.div
+                key={movie.id}
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20, transition: { duration: 0.3 } }}
+                className="movie-card-wrapper"
+              >
+                <MovieCard
+                  key={movie.id}
+                  movie={movie}
+                  onToggleFavorite={() => toggleFavorite(movie.id)}
+                  //isFavorite={favorites.includes(movie.id)}
+                  isFavorite={isFavorite(movie.id)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
   
          {/* 3. Элемент-триггер и индикатор загрузки */}
