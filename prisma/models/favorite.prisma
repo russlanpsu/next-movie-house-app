@@ -1,0 +1,12 @@
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  movieId   Int      // ID фильма из TMDB
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+  @@index([userId])
+  @@map("favorites")
+}

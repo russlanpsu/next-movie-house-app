@@ -13,9 +13,10 @@ import { tmdbProxy } from "@/lib/tmdb/proxyClient";
 
 type MovieListProps = {
   genres: {id: number, name: string}[];
+  //favIds: number[];
 }
 
-export function MovieList({genres}: MovieListProps){
+export function MovieList({genres/* , favIds */}: MovieListProps){
   const {
     data,
     error,
@@ -50,6 +51,8 @@ export function MovieList({genres}: MovieListProps){
     rootMargin: "200px",
   });
 
+  const {favorites, toggleFavorite} = useFavoritesStore();
+
   /* useEffect(() => {
     // Проверяем, что триггер виден, есть следующая страница и загрузка не идет
     if (inView && hasNextPage && !isFetchingNextPage) {
@@ -66,9 +69,7 @@ export function MovieList({genres}: MovieListProps){
   const genresMap = useMemo(() => {
     if (!genres) return new Map<number, Genre>();
     return new Map(genres.map((g) => [g.id, g]));
-  }, [genres]);
-
-  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
+  }, [genres]);  
 
   return (
     <section>
@@ -88,6 +89,7 @@ export function MovieList({genres}: MovieListProps){
               })
             }}
             onToggleFavorite={toggleFavorite}
+            isFavorite={favorites.includes(movie.id)}
           />
         )}
       </div>

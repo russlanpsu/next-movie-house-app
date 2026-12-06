@@ -1,47 +1,23 @@
-"use client" 
-import { useQuery } from '@tanstack/react-query';
-import type {  MovieDetails } from 'tmdb-ts';
-import { useFavoritesStore } from '../../stores/favoritesStore';
-import './FavoritesPage.css';
-import { motion, AnimatePresence } from 'motion/react';
-import Link from 'next/link';
-import { MovieCard } from '@/components/movie/MovieCard';
-import { tmdbProxy } from '@/lib/tmdb/proxyClient';
+//  app/(public)/favs/page.tsx
+import type { MovieDetails } from "tmdb-ts"
+import "./FavoritesPage.css"
+import Link from "next/link"
+import { FavoriteCard } from "@/components/movie/FavoriteCard"
+import { getFavorites } from "@/app/favorites/actions"
+import { auth } from "@/lib/auth/auth"
+import { redirect } from "next/navigation"
+import { tmdb } from "@/lib/tmdb/client"
 
-export function FavoritesPage() {
-  // Подписка на список ID из Zustand (он сам читает/пишет localStorage через persist)
-  const favorites = useFavoritesStore((state) => state.favorites);
+export default async function FavoritesPage() {
+  const session = await auth()
+  const userId = session?.user?.id
 
-  const {
-    data: allMovies = [],
-    isPending,
-    isError,
-    error,
-  } = useQuery({
-    // Ключ включает favorites — при изменении списка запрос перезапустится
-    // queryKey: ['favorites', favorites],
-    queryKey: ['favorites'],
+  if (!userId) {
+    redirect("/login")
+  }
 
-    queryFn: async ()  => {
-      const results = await Promise.allSettled(
-        favorites.map((id) => tmdbProxy.movies.details(id))
-      );
+  const favorites = await getFavorites()
 
-      return results
-
-        .filter((result) => result.status === 'fulfilled')
-        .map((result) => (result as PromiseFulfilledResult<MovieDetails>).value);
-    },
-    // Не делаем запрос, если избранное пусто
-    enabled: favorites.length > 0,
-    refetchOnWindowFocus: false,
-  });
-  const movies = allMovies.filter((m) => favorites.includes(m.id));
-
-  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
-
-
-  // Пустой список — отдельное состояние, не ошибка и не загрузка
   if (favorites.length === 0) {
     return (
       <section className="favorites-page">
@@ -50,32 +26,26 @@ export function FavoritesPage() {
           Пока ничего не добавлено. <Link href="/">Перейти к популярным фильмам</Link>
         </p>
       </section>
-    );
+    )
   }
 
-  if (isPending) {
-    return (
-      <section className="favorites-page">
-        <h1>Избранное</h1>
-        <p>Загрузка…</p>
-      </section>
-    );
-  }
+  // Запросы к TMDB выполняются на сервере
+  const results = await Promise.allSettled(
+    favorites.map((id) => tmdb.movies.details(id))
+  )
+  
+  const movies: MovieDetails[] = results
+    .filter((result) => result.status === "fulfilled")
+    .map(
+      (result) => (result as PromiseFulfilledResult<MovieDetails>).value
+    )
 
-  if (isError) {
-    return (
-      <section className="favorites-page">
-        <h1>Избранное</h1>
-        <p className="favorites-page__error">
-          Не удалось загрузить избранное: {error.message}
-        </p>
-      </section>
-    );
-  }
+  const moviesById = new Map(movies.map((m) => [m.id, m]))
+  const orderedMovies = favorites
+    .map((id) => moviesById.get(id))
+    .filter((m): m is MovieDetails => !!m)
 
-  // Если все details упали (например, фильмы удалены из TMDB) —
-  // movies будет пустым массивом, хотя favorites не пуст
-  if (movies.length === 0) {
+  if (orderedMovies.length === 0) {
     return (
       <section className="favorites-page">
         <h1>Избранное</h1>
@@ -83,48 +53,32 @@ export function FavoritesPage() {
           Не удалось получить данные о сохранённых фильмах.
         </p>
       </section>
-    );
+    )
   }
 
   return (
     <section className="favorites-page">
       <h1>Избранное</h1>
       <p className="favorites-page__count">
-        {movies.length} {pluralizeMovies(movies.length)}
+        {orderedMovies.length} {pluralizeMovies(orderedMovies.length)}
       </p>
       <div className="movie-list">
-        <AnimatePresence mode="popLayout">
-          {movies.map((movie) => (
-
-            <motion.div
-              key={movie.id}
-              layout
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.5, rotate: -10 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-            >
-              <MovieCard
-                key={movie.id}
-                movie={movie}
-                onToggleFavorite={id =>toggleFavorite(id)}
-              />
-            </motion.div>
-
-          ))}
-        </AnimatePresence>
+        {orderedMovies.map((movie) => (
+          <FavoriteCard
+            key={movie.id}
+            movie={movie}
+            // onToggleFavorite={() => toggleFavorite(movie.id)}
+          />
+        ))}
       </div>
     </section>
-  );
+  )
 }
 
-// Простая плюрализация для счётчика
 function pluralizeMovies(count: number): string {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 === 1 && mod100 !== 11) return 'фильм';
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'фильма';
-  return 'фильмов';
+  const mod10 = count % 10
+  const mod100 = count % 100
+  if (mod10 === 1 && mod100 !== 11) return "фильм"
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "фильма"
+  return "фильмов"
 }
-
-export default FavoritesPage;

@@ -1,4 +1,5 @@
-import { useFavoritesStore } from "@/app/stores/favoritesStore";
+//  components/movie/MovieCard.tsx
+"use client"
 //import { posterUrl } from "../api/tmdb/images";
 //import { useFavoritesStore } from "../stores/favoritesStore";
 //import { FavButton2 } from "./FavButton2";
@@ -45,14 +46,11 @@ export function MovieCard({
   onToggleFavorite,
   onTrailerClick,
   onOpen,
+  isFavorite: propIsFavorite,
 }: MovieCardProps) {
   const { title, /*release_date,  durationMin, ageRating, */ vote_average,/*  genre_ids,  genres, */ poster_path, id } = movie;
 
-  /* const isFavoriteFn = useFavoritesStore((state) => state.isFavorite);
-  const isFavorite = isFavoriteFn(movie.id); */
-  const isFavorite = useFavoritesStore((state) =>
-    state.favorites.includes(movie.id)
-  );
+  const isFavorite = propIsFavorite ?? false;
 
   const genres = 'genres' in movie ? movie.genres : [];
 

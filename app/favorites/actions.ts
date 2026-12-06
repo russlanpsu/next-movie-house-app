@@ -1,0 +1,78 @@
+"use server"
+
+import { auth } from "@/lib/auth/auth"
+import { prisma } from "@/lib/prisma"
+
+export async function getFavorites(): Promise<number[]> {
+  const session = await auth()
+  const userId = session?.user?.id
+  if (!userId) return []
+
+  const favorites = await prisma.favorite.findMany({
+    where: { userId },
+    select: { movieId: true },
+  })
+
+  return favorites.map((f) => f.movieId)
+}
+
+export async function toggleFavorite(movieId: number): Promise<{
+  added: boolean
+  favorites: number[]
+}> {
+  const session = await auth()
+  const userId = session?.user?.id
+  if (!userId) {
+    throw new Error("Пользователь не авторизован")
+  }
+
+  const existing = await prisma.favorite.findUnique({
+    where: {
+      userId_movieId: {
+        userId,
+        movieId,
+      },
+    },
+  })
+
+  if (existing) {
+    await prisma.favorite.delete({
+      where: {
+        userId_movieId: {
+          userId,
+          movieId,
+        },
+      },
+    })
+  } else {
+    await prisma.favorite.create({
+      data: {
+        userId,
+        movieId,
+      },
+    })
+  }
+
+  const updated = await getFavorites()
+  const added = !existing
+
+  return { added, favorites: updated }
+}
+
+export async function isFavorite(movieId: number): Promise<boolean> {
+  const session = await auth()
+  const userId = session?.user?.id
+  if (!userId) return false
+
+  const favorite = await prisma.favorite.findUnique({
+    where: {
+      userId_movieId: {
+        userId,
+        movieId,
+      },
+    },
+    select: { id: true },
+  })
+
+  return !!favorite
+}
