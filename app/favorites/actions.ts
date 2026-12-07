@@ -138,7 +138,7 @@ export async function getFavoriteIdsPage({
   }
 }
 
-interface FavoritesMoviesPageResult {
+export interface FavoritesMoviesPageResult {
   movies: MovieDetails[]
   total: number
   page: number

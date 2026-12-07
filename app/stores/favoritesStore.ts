@@ -3,11 +3,14 @@
 
 import { useSession } from "next-auth/react"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { getFavoriteIds, toggleFavorite } from "@/app/favorites/actions"
-import { MovieDetails } from "tmdb-ts"
+import {
+  getFavoriteIds,
+  toggleFavorite,
+  type FavoritesMoviesPageResult,
+} from "@/app/favorites/actions"
 
 type FavoriteMoviesData = {
-  pages: MovieDetails[][]
+  pages: FavoritesMoviesPageResult[]
   pageParams: number[]
 }
 
@@ -53,7 +56,10 @@ export function useFavoritesStore() {
       queryClient.setQueryData<FavoriteMoviesData>(["favoriteMovies"], (old) => {
         if (!old) return old
         return {
-          pages: old.pages.map((page) => page.filter((movie) => movie.id !== movieId)),
+          pages: old.pages.map((page) => ({
+            ...page,
+            movies: page.movies.filter((movie) => movie.id !== movieId),
+          })),
           pageParams: old.pageParams,
         }
       })
