@@ -1,44 +1,50 @@
 "use client"
-import { useMemo, useState } from "react";
-import Image from 'next/image';
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
+import { useMemo, useState } from "react"
+import Image from "next/image"
+import dynamic from "next/dynamic"
 
-// Плагины
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
-import Zoom from "yet-another-react-lightbox/plugins/zoom";
-import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
-import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
-// Импорт Captions расширяет тип Slide полями title и description
-import Captions from "yet-another-react-lightbox/plugins/captions";
-import "yet-another-react-lightbox/plugins/captions.css";
-import Counter from "yet-another-react-lightbox/plugins/counter";
-import "yet-another-react-lightbox/plugins/counter.css";
+import "yet-another-react-lightbox/styles.css"
+import "yet-another-react-lightbox/plugins/thumbnails.css"
+import "yet-another-react-lightbox/plugins/captions.css"
+import "yet-another-react-lightbox/plugins/counter.css"
+
+// Плагины — легкие функции, оставляем статическими импортами
+import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails"
+import Zoom from "yet-another-react-lightbox/plugins/zoom"
+import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen"
+import Slideshow from "yet-another-react-lightbox/plugins/slideshow"
+import Captions from "yet-another-react-lightbox/plugins/captions"
+import Counter from "yet-another-react-lightbox/plugins/counter"
+
+// Тяжёлый основной компонент лайтбокса грузится только на клиенте (ssr: false)
+const Lightbox = dynamic(
+  () => import("yet-another-react-lightbox").then((mod) => mod.default),
+  { ssr: false },
+)
 
 export interface GalleryImage {
-  fullUrl: string;
-  thumbnailUrl: string;
+  fullUrl: string
+  thumbnailUrl: string
 }
 
 export interface LightboxGalleryProps {
-  images: GalleryImage[];
+  images: GalleryImage[]
   /** Классы контейнера-ленты (раскладка, отступы между миниатюрами) */
-  className?: string;
+  className?: string
   /** Классы обёртки миниатюры: скругление, рамка, тень. Заменяют значения по умолчанию */
-  itemClassName?: string;
+  itemClassName?: string
   /** Классы изображения: размер, object-fit, эффекты. Заменяют значения по умолчанию */
-  imageClassName?: string;
+  imageClassName?: string
   /** Alt-текст миниатюр; к нему добавляется номер, если картинок больше одной */
-  alt?: string;
+  alt?: string
 }
 
 // Значения по умолчанию — горизонтальная лента миниатюр
 const DEFAULT_CONTAINER =
-  "flex flex-nowrap gap-3 overflow-x-auto overflow-y-hidden pb-2 snap-x snap-proximity";
-const DEFAULT_ITEM = "rounded-lg";
+  "flex flex-nowrap gap-3 overflow-x-auto overflow-y-hidden pb-2 snap-x snap-proximity"
+const DEFAULT_ITEM = "rounded-lg"
 const DEFAULT_IMAGE =
-  "h-40 w-auto max-w-none object-cover transition-opacity hover:opacity-85";
+  "h-40 w-auto max-w-none object-cover transition-opacity hover:opacity-85"
 
 export default function LightboxGallery({
   images,
@@ -48,15 +54,15 @@ export default function LightboxGallery({
   alt = "Изображение",
 }: LightboxGalleryProps) {
   // -1 — лайтбокс закрыт, иначе индекс открытой картинки
-  const [index, setIndex] = useState<number>(-1);
+  const [index, setIndex] = useState<number>(-1)
 
   // Полноразмерные картинки загружаются лайтбоксом только при открытии
   const slides = useMemo(
     () => images.map(({ fullUrl }) => ({ src: fullUrl })),
     [images],
-  );
+  )
 
-  if (images.length === 0) return null;
+  if (images.length === 0) return null
 
   return (
     <>
@@ -88,8 +94,8 @@ export default function LightboxGallery({
         close={() => setIndex(-1)}
         slides={slides}
         on={{ view: ({ index: current }) => setIndex(current) }}
-        plugins={[Captions, Counter, Fullscreen, Slideshow, /* Thumbnails, */ Zoom]}
+        plugins={[Captions, Counter, Fullscreen, Slideshow, Thumbnails, Zoom]}
       />
     </>
-  );
+  )
 }
