@@ -5,14 +5,11 @@ import { useIntersectionObserver } from "@/app/hooks/useIntersectionObserver";
 import { AnimatePresence, motion } from "motion/react";
 import { useFavoritesStore } from "@/app/stores/favoritesStore";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
 import type { MovieDetails } from "tmdb-ts";
 import { getFavoritesPage } from "@/app/favorites/actions";
 import { FAVORITES_PAGE_SIZE } from "@/app/favorites/constants";
 import { MovieCard } from "./MovieCard";
 import { useFavoriteToast } from "@/components/ui/useFavoriteToast";
-
-//import { useFavoriteMovies, useRemoveFavoriteMovie } from '@/lib/queries'
 
 interface FavoritesListProps {
   pageSize?: number;
@@ -31,15 +28,13 @@ export default function FavoritesList({ pageSize = FAVORITES_PAGE_SIZE }: Favori
     fetchNextPage,
   } = useInfiniteQuery({
     queryKey: ["favoriteMovies"],
-    queryFn: ({ pageParam }) => {
-      console.log("favoriteMovies", pageParam);
+    queryFn: ({ pageParam }) => {      
       return getFavoritesPage({ page: pageParam as number, pageSize })
     },
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
       const nextPage = allPages.length + 1;
-      const result = nextPage <= Math.ceil(lastPage.total / lastPage.pageSize) ? nextPage : undefined;
-      console.log("favoriteMovies: getNextPageParam", lastPage, allPages, result)
+      const result = nextPage <= Math.ceil(lastPage.total / lastPage.pageSize) ? nextPage : undefined;      
       return result;
     },
     refetchOnWindowFocus: false,
@@ -84,13 +79,21 @@ export default function FavoritesList({ pageSize = FAVORITES_PAGE_SIZE }: Favori
   
         {/* {(isLoading  )&& <p>Загрузка фильмов...</p>} */}
         <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[16px]">
-          <AnimatePresence>
+          <AnimatePresence mode="popLayout">
             {movies.map(movie =>
               <motion.div
                 key={movie.id}
+                layout
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20, transition: { duration: 0.3 } }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.9,
+                  y: 30,
+                  rotate: -3,
+                  filter: "blur(8px)",
+                  transition: { duration: 0.45, ease: "easeInOut" },
+                }}
                 className="movie-card-wrapper"
               >
                 <MovieCard

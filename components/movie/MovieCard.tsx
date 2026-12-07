@@ -1,5 +1,6 @@
 //  components/movie/MovieCard.tsx
 "use client"
+import { memo } from "react"
 //import { posterUrl } from "../api/tmdb/images";
 //import { useFavoritesStore } from "../stores/favoritesStore";
 //import { FavButton2 } from "./FavButton2";
@@ -39,7 +40,7 @@ function ratingTone(rating: number): "high" | "mid" | "low" {
   return "low";
 }
 
-export function MovieCard({
+function MovieCardBase({
   movie,
   // isFavorite = false,
   maxGenres = 2,
@@ -167,5 +168,4 @@ export function MovieCard({
   );
 }
 
-// export const MovieCard = memo(MovieCardBase);
-// export default MovieCard;
+export const MovieCard = memo(MovieCardBase);
