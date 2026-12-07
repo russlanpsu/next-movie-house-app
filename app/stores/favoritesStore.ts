@@ -6,6 +6,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { getFavoriteIds, toggleFavorite } from "@/app/favorites/actions"
 import { MovieDetails } from "tmdb-ts"
 
+type FavoriteMoviesData = {
+  pages: MovieDetails[][]
+  pageParams: number[]
+}
+
 
 export function useFavoritesStore() {
   const { data: session } = useSession()
@@ -31,9 +36,9 @@ export function useFavoritesStore() {
     onMutate: (movieId) => {
       // Сохранить снимки для отката при ошибке
       const previousFavorites = queryClient.getQueryData<number[]>(["favorites"])
-      const previousFavoriteMovies = queryClient.getQueryData<MovieDetails[]>([
-        "favoriteMovies",
-      ])
+      const previousFavoriteMovies = queryClient.getQueryData<FavoriteMoviesData>(
+        ["favoriteMovies"]
+      )
 
       // Оптимистично переключаем ID в кэше: добавляем, если нет, удаляем, если есть
       queryClient.setQueryData<number[]>(["favorites"], (old) =>
@@ -44,10 +49,14 @@ export function useFavoritesStore() {
           : [movieId]
       )
 
-      // Оптимистично удаляем фильм из кэша деталей фильмов — карточка исчезает мгновенно
-      queryClient.setQueryData<MovieDetails[]>(["favoriteMovies"], (old) =>
-        old ? old.filter((movie) => movie.id !== movieId) : old
-      )
+      // Оптимистично удаляем фильм из всех страниц кэша деталей фильмов — карточка исчезает мгновенно
+      queryClient.setQueryData<FavoriteMoviesData>(["favoriteMovies"], (old) => {
+        if (!old) return old
+        return {
+          pages: old.pages.map((page) => page.filter((movie) => movie.id !== movieId)),
+          pageParams: old.pageParams,
+        }
+      })
 
       return { previousFavorites, previousFavoriteMovies }
     },

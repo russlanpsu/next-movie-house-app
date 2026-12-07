@@ -1,23 +1,19 @@
 "use client"
 import { useIntersectionObserver } from "@/app/hooks/useIntersectionObserver";
 import { useFavoritesStore } from "@/app/stores/favoritesStore";
-//import { tmdb } from "@/lib/tmdb/client";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Genre, Movie } from "tmdb-ts";
-import { Genres } from "tmdb-ts/dist/endpoints/genre";
 import { MovieCard } from "./MovieCard";
 import { tmdb } from "@/lib/tmdb/client";
 import { tmdbProxy } from "@/lib/tmdb/proxyClient";
 import { useFavoriteToast } from "@/components/ui/useFavoriteToast";
-//import "@/components/movie/MovieList"
 
 type MovieListProps = {
   genres: {id: number, name: string}[];
-  //favIds: number[];
 }
 
-export function MovieList({genres/* , favIds */}: MovieListProps){
+export function MovieList({genres}: MovieListProps){
   const {
     data,
     error,
