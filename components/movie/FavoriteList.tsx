@@ -6,6 +6,7 @@ import { useFavoritesStore } from "@/app/stores/favoritesStore";
 import { useQuery } from "@tanstack/react-query";
 import { getFavorites } from "@/app/favorites/actions";
 import { MovieCard } from "./MovieCard";
+import { useFavoriteToast } from "@/components/ui/useFavoriteToast";
 
 //import { useFavoriteMovies, useRemoveFavoriteMovie } from '@/lib/queries'
 
@@ -13,6 +14,7 @@ export default function FavoritesList() {
   // const { data: movies, isLoading, error } = useFavoriteMovies()
   // const removeMovie = useRemoveFavoriteMovie()
   const { toggleFavorite, isFavorite } = useFavoritesStore();
+  const showFavoriteToast = useFavoriteToast();
 
   const { data: movies, isLoading, error } = useQuery({
     queryKey: ["favoriteMovies"],
@@ -33,8 +35,9 @@ export default function FavoritesList() {
 
   const handleRemove = (movieId: number) => {
     // Мгновенно удаляем из UI (оптимистичное обновление)
-    toggleFavorite(movieId)
-  }
+    toggleFavorite(movieId);
+    showFavoriteToast(movieId, false, toggleFavorite);
+  };
 
   return (
       <section>
@@ -55,7 +58,7 @@ export default function FavoritesList() {
                 <MovieCard
                   key={movie.id}
                   movie={movie}
-                  onToggleFavorite={() => toggleFavorite(movie.id)}
+                  onToggleFavorite={() => handleRemove(movie.id)}
                   //isFavorite={favorites.includes(movie.id)}
                   isFavorite={isFavorite(movie.id)}
                 />

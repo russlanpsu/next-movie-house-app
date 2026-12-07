@@ -3,6 +3,7 @@ import { MovieList } from "@/components/movie/MovieList";
 import { tmdb } from "@/lib/tmdb/client";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
+import { Toaster } from "react-hot-toast";
 
 export default async function MoviesPage() {
   const queryClient = new QueryClient();
@@ -25,6 +26,8 @@ export default async function MoviesPage() {
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <MovieList genres={genresResult.genres} />
+      {/* Snackbar уведомления при добавлении/удалении из избранного (снизу экрана) */}
+      <Toaster position="bottom-center" />
     </HydrationBoundary>
   );
 }

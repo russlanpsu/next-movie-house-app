@@ -9,6 +9,7 @@ import { Genres } from "tmdb-ts/dist/endpoints/genre";
 import { MovieCard } from "./MovieCard";
 import { tmdb } from "@/lib/tmdb/client";
 import { tmdbProxy } from "@/lib/tmdb/proxyClient";
+import { useFavoriteToast } from "@/components/ui/useFavoriteToast";
 //import "@/components/movie/MovieList"
 
 type MovieListProps = {
@@ -52,6 +53,14 @@ export function MovieList({genres/* , favIds */}: MovieListProps){
   });
 
   const {favorites, toggleFavorite, isFavorite} = useFavoritesStore();
+  const showFavoriteToast = useFavoriteToast();
+
+  const handleToggleFavorite = (movieId: number) => {
+    // Определяем действие до оптимистичного переключения, чтобы toast отражал реальный результат
+    const willAdd = !isFavorite(movieId);
+    toggleFavorite(movieId);
+    showFavoriteToast(movieId, willAdd, toggleFavorite);
+  };
 
   /* useEffect(() => {
     // Проверяем, что триггер виден, есть следующая страница и загрузка не идет
@@ -88,7 +97,7 @@ export function MovieList({genres/* , favIds */}: MovieListProps){
                 return genre ? [genre] : [];
               })
             }}
-            onToggleFavorite={() => toggleFavorite(movie.id)}
+            onToggleFavorite={() => handleToggleFavorite(movie.id)}
             //isFavorite={favorites.includes(movie.id)}
             isFavorite={isFavorite(movie.id)}
           />

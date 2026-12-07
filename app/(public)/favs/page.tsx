@@ -2,6 +2,7 @@
 import { getFavoriteIds, getFavorites } from "@/app/favorites/actions"
 import DynamicFavoritesList from "@/components/shared/DynamicFavoritesList"
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query"
+import { Toaster } from "react-hot-toast";
 
 export default async function FavoritesPage() {
   const queryClient = new QueryClient()
@@ -25,6 +26,7 @@ export default async function FavoritesPage() {
       {/* HydrationBoundary передает предзагруженные данные клиенту */}
       <HydrationBoundary state={dehydrate(queryClient)}>
         <DynamicFavoritesList />
+        <Toaster position="bottom-center" />
       </HydrationBoundary>
     </div>
   )
