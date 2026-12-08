@@ -8,9 +8,14 @@ const TMDB_BASE = 'https://api.themoviedb.org/3';
   return Response.json({ message: JSON.stringify(params) });
 }  */
 
-export async function GET(request: NextRequest, { params }: { params: { path: string[] } }) {
-  //const {path} = await params;
-  const path = params.path.join('/');
+export async function GET(
+  request: NextRequest, 
+  // { params }: { params: { path: string[] } }
+   { params }: { params: Promise<{ path: string[] }> }
+) {
+  const {path: paramsPath} = await params;
+  //const path = params.path.join('/');
+  const path = paramsPath.join('/');
   const search = request.nextUrl.searchParams.toString();
   const url = `${TMDB_BASE}/${path}${search ? `?${search}` : ''}`;
 
