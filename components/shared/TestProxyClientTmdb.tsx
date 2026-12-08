@@ -11,6 +11,8 @@ export default function TestProxyClientTmdb(){
     (async () => {
       const genres = await tmdbProxy.genres.movies();
       console.log({genres});
+      const popMovies = await tmdbProxy.movies.popular({ page: 1 });
+      console.log("popular movies: ", popMovies);
     })();
   }, [])
 

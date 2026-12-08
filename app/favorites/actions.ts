@@ -5,7 +5,6 @@ import { prisma } from "@/lib/prisma"
 import { tmdb } from "@/lib/tmdb/client"
 import { MovieDetails } from "tmdb-ts"
 import { FAVORITES_PAGE_SIZE } from "@/app/favorites/constants"
-import { tmdbProxy } from "@/lib/tmdb/proxyClient"
 
 export async function getFavoriteIds(): Promise<number[]> {
   const session = await auth()
@@ -81,7 +80,7 @@ export async function toggleFavorite(movieId: number): Promise<{
   return { added, favorites: updated }
 }
 
-export async function isFavorite(movieId: number): Promise<boolean> {
+/* export async function isFavorite(movieId: number): Promise<boolean> {
   const session = await auth()
   const userId = session?.user?.id
   if (!userId) return false
@@ -98,7 +97,7 @@ export async function isFavorite(movieId: number): Promise<boolean> {
 
   return !!favorite
 }
-
+ */
 interface FavoritesPageOptions {
   page: number
   pageSize?: number

@@ -1,10 +1,10 @@
-'use client'
-
 import Link from "next/link"
 import { logout } from "@/app/actions"
 import { useSession } from "next-auth/react"
-import { usePathname } from "next/navigation"
+//import { usePathname } from "next/navigation"
 import { ROUTES, PROTECTED_ROUTES, type Route } from "@/lib/auth/protected.routes"
+import { NavLink } from "./ui/NavLink"
+import { auth } from "@/lib/auth/auth"
 
 const ROUTE_LABELS: Record<Route, string> = {
   //[ROUTES.ADMIN]: "Админ-панель",
@@ -27,17 +27,19 @@ function routeLabel(route: Route): string {
   )
 }
 
-export function AuthHeader() {
-  const { data: session } = useSession()
+export async function AuthHeader() {
+  // const { data: session } = useSession()
+  const session = await auth();
   const isAuthenticated = !!session
-  const pathname = usePathname()
+  
+  //const pathname = usePathname()
 
   const protectedRoutes = Object.values(PROTECTED_ROUTES)
   const routes = isAuthenticated
     ? Object.values(ROUTES)
     : Object.values(ROUTES).filter((x) => !protectedRoutes.includes(x))
 
-  const isActive = (route: string) => pathname === route
+  //const isActive = (route: string) => pathname === route
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
@@ -54,28 +56,11 @@ export function AuthHeader() {
           {/* Desktop navigation */}
           <div className="md:flex md:items-center gap-6">
             <div className="flex gap-4 text-sm font-medium">
-              {routes.map((route) => {
-                const active = isActive(route)
-                return (
-                  active ? (
-                    <span
-                      key={route}
-                      className="flex items-center gap-1 px-3 py-2 rounded-md bg-white/10 text-white font-medium"
-                      aria-current="page"
-                    >
-                      {routeLabel(route)}
-                    </span>
-                  ) : (
-                    <Link
-                      key={route}
-                      href={route}
-                      className="flex items-center gap-1 px-3 py-2 rounded-md text-neutral-300 hover:bg-white/5 transition"
-                    >
-                      {routeLabel(route)}
-                    </Link>
-                  )
-                )
-              })}
+              {routes.map((route) => 
+                <NavLink key={route} href={route}>
+                  {routeLabel(route)}
+                </NavLink>
+              )}
               {isAuthenticated ? (
                 <form
                   action={logout}

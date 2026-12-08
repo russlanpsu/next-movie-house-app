@@ -11,6 +11,19 @@ const nextConfig: NextConfig = {
       fullUrl: true, // Показывать полный URL
     },
   },
+  webpack: (config) => {
+    // Включить асинхронную поддержку WebAssembly
+    config.experiments = {
+      ...config.experiments,
+      asyncWebAssembly: true,
+    };
+    // Добавить правило обработки для файлов .wasm
+    config.module.rules.push({
+      test: /\.wasm$/,
+      type: "webassembly/async",
+    });
+    return config;
+  }, 
 };
 
 export default nextConfig;
