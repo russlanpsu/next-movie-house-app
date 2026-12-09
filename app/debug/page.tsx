@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import TestProxyClientTmdb from "@/components/shared/TestProxyClientTmdb";
 import { tmdb } from "@/lib/tmdb/client";
 import { getFavoritesPage } from "../favorites/actions";
