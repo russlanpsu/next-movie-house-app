@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
     });
     return config;
   }, 
+  outputFileTracingIncludes: {
+    // Для всех API роутов
+    '/api/**/*': ['./app/generated/prisma/internal/query_compiler_bg.wasm'],
+    // Можно добавить и для страниц, если они используют Prisma
+    '/**/*': ['./app/generated/prisma/internal/query_compiler_bg.wasm'],
+  },
 };
 
 export default nextConfig;
