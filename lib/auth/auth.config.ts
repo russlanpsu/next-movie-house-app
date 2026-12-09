@@ -45,4 +45,16 @@ export default {
   ],
   // ОБЯЗАТЕЛЬНО: credentials несовместим с database-сессиями
   session: {strategy: 'jwt'},
+  cookies: {
+    pkceCodeVerifier: {
+      name: "authjs.pkce.code_verifier",
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: true, // Vercel обязательно должен быть true
+        // Если проблема не решается, можно попробовать добавить domain, например: domain: ".vercel.app"
+      },
+    },
+  },
 } satisfies NextAuthConfig
