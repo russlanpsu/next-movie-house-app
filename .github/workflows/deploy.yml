@@ -1,0 +1,21 @@
+name: Deploy
+on:
+  push:
+    paths:
+      - prisma/migrations/**
+    branches:
+      - main
+  workflow_dispatch:   # Добавьте эту строку для ручного запуска
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: DATABASE_URL
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+      - run: npm ci
+      - name: Apply pending migrations
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
