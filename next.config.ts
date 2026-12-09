@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
     '/api/**/*': ['./app/generated/prisma/internal/query_compiler_bg.wasm'],
     // Можно добавить и для страниц, если они используют Prisma
     '/**/*': ['./app/generated/prisma/internal/query_compiler_bg.wasm'],
+    '/*': ['./app/generated/prisma/internal/query_compiler_bg.wasm'],
   },
 };
 
