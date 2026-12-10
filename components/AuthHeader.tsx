@@ -9,11 +9,10 @@ import { auth } from "@/lib/auth/auth"
 const ROUTE_LABELS: Record<Route, string> = {
   //[ROUTES.ADMIN]: "Админ-панель",
   [ROUTES.DASHBOARD]: "Дашборд",
-  [ROUTES.FAVORITES]: "Избранное",
   [ROUTES.MOVIES]: "Фильмы",
+  [ROUTES.ACTORS]: "Актёры",
+  [ROUTES.FAVORITES]: "Избранное",  
   [ROUTES.PROFILE]: "Профиль",
-  //[ROUTES.LOGIN]: "Войти",
-  //[ROUTES.REGISTER]: "Регистрация",
 }
 
 function routeLabel(route: Route): string {

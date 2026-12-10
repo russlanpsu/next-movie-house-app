@@ -18,6 +18,7 @@ export default async function MoviesPage() {
   // не было задержки и пустого места. Последующие страницы подгружаются на клиенте.
   let genresResult;
   let firstPage;
+  
   try {
     [genresResult, firstPage] = await Promise.all([
       tmdb.genres.movies(),

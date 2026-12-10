@@ -1,11 +1,10 @@
 export const ROUTES = {
   //ADMIN: '/admin',
   DASHBOARD: '/dashboard',
-  FAVORITES: '/favs',
+  ACTORS: '/actors',
   MOVIES: '/movies',
+  FAVORITES: '/favs',  
   PROFILE: '/profile',
-  //LOGIN: '/login',
-  //REGISTER: '/register'
 } as const;
 
 export type Route = typeof ROUTES[keyof typeof ROUTES];
