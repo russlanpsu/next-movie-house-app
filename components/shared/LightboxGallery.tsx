@@ -16,6 +16,7 @@ import Slideshow from "yet-another-react-lightbox/plugins/slideshow"
 import Captions from "yet-another-react-lightbox/plugins/captions"
 import Counter from "yet-another-react-lightbox/plugins/counter" */
 import { LightboxProps } from "yet-another-react-lightbox"
+import NextJsImage from "./NextJsImage"
 
 // Тяжёлый основной компонент лайтбокса грузится только на клиенте (ssr: false)
 const Lightbox = dynamic(
@@ -61,7 +62,7 @@ export default function LightboxGallery({
 
   // Полноразмерные картинки загружаются лайтбоксом только при открытии
   const slides = useMemo(
-    () => images.map(({ fullUrl }) => ({ src: fullUrl })),
+    () => images.map(({ fullUrl }) => ({ src: fullUrl, width: 200, height: 300})),
     [images],
   )
 
@@ -85,7 +86,7 @@ export default function LightboxGallery({
               draggable={false}
               className={`block ${imageClassName}`}
               width={480}
-              height={360}
+              height={360}              
             />
           </button>
         ))}
@@ -99,6 +100,7 @@ export default function LightboxGallery({
         on={{ view: ({ index: current }) => setIndex(current) }}
         //plugins={[Captions, Counter, Fullscreen, Slideshow, Thumbnails, Zoom]}
         plugins={plugins}
+        render={{ slide: NextJsImage }}
       />
     </>
   )
