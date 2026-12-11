@@ -13,8 +13,8 @@ import "yet-another-react-lightbox/plugins/counter.css"
 import Zoom from "yet-another-react-lightbox/plugins/zoom"
 import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen"
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow"
-import Captions from "yet-another-react-lightbox/plugins/captions"
-import Counter from "yet-another-react-lightbox/plugins/counter" */
+import Captions from "yet-another-react-lightbox/plugins/captions"*/
+import Counter from "yet-another-react-lightbox/plugins/counter" 
 import { LightboxProps } from "yet-another-react-lightbox"
 import NextJsImage from "./NextJsImage"
 
@@ -39,7 +39,10 @@ export interface LightboxGalleryProps {
   imageClassName?: string
   /** Alt-текст миниатюр; к нему добавляется номер, если картинок больше одной */
   alt?: string
-  plugins?: LightboxProps["plugins"]
+  //plugins?: LightboxProps["plugins"]
+  plugins?:{
+    counter: boolean
+  }
 }
 
 // Значения по умолчанию — горизонтальная лента миниатюр
@@ -48,6 +51,13 @@ const DEFAULT_CONTAINER =
 const DEFAULT_ITEM = "rounded-lg"
 const DEFAULT_IMAGE =
   "h-40 w-auto max-w-none object-cover transition-opacity hover:opacity-85"
+
+function getPlugins(plugins: LightboxGalleryProps['plugins']){
+  const result = [];
+  if (!plugins) return [];
+  if (plugins.counter) result.push(Counter);
+  return result;
+}
 
 export default function LightboxGallery({
   images,
@@ -99,7 +109,7 @@ export default function LightboxGallery({
         slides={slides}
         on={{ view: ({ index: current }) => setIndex(current) }}
         //plugins={[Captions, Counter, Fullscreen, Slideshow, Thumbnails, Zoom]}
-        plugins={plugins}
+        plugins={getPlugins(plugins)}
         render={{ slide: NextJsImage }}
       />
     </>

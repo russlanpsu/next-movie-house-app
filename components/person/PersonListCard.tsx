@@ -17,10 +17,11 @@ export function PersonListCard({ actor }: PersonListCardProps) {
         <Image          
           src={tmdbImageUrl(actor.profile_path, "h632")}
           alt={actor.name}
-          className="person-card__img w-full h-48 object-cover rounded-lg mb-2"
+          //className="person-card__img w-full h-48 object-cover rounded-lg mb-2"
+          className="person-card__img w-full aspect-[2/3] object-cover rounded-lg mb-2"
           sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 200px"
-          width={200}
-          height={300}
+          width={421}
+          height={632}
         />
       ) : (
         <div className="person-card__placeholder w-full h-48 bg-gray-200 flex items-center justify-center rounded-lg mb-2 text-gray-400 font-semibold">

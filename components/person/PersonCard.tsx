@@ -6,8 +6,6 @@ import { PersonDetailsEx } from '@/lib/tmdb/persons';
 import Link from 'next/link';
 
 
-
-
 interface PersonCardProps {
   person: PersonDetailsEx;
 }
@@ -204,6 +202,7 @@ const PersonCard = ({ person }: PersonCardProps) => {
                   thumbnailUrl: profileUrl(x.file_path, 'h632'),
                   fullUrl: profileUrl(x.file_path, 'original'),
                 }))}
+                plugins={{counter: true}}                
               />
             </section>
           )}

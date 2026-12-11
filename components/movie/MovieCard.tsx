@@ -61,14 +61,16 @@ function MovieCardBase({
         {poster_path ? (
           <Link
             href={`/movies/${id}`}
+            style={{width:'100%'}}
           >
             <Image
               src={tmdbImageUrl(poster_path, 'w500')} 
               alt={movie.title}
-              width={300}   
-              height={450}  
+              width={0}   
+              height={0}  
               sizes="(max-width: 640px) 45vw, 300px" 
               className="w-full h-auto object-cover rounded-lg"
+              style={{ width: '100%', height: 'auto' }}
             />
           </Link>
         ) : (

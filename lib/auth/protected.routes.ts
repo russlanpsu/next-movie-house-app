@@ -1,5 +1,4 @@
 export const ROUTES = {
-  //ADMIN: '/admin',
   DASHBOARD: '/dashboard',
   ACTORS: '/actors',
   MOVIES: '/movies',
@@ -14,6 +13,14 @@ export const PROTECTED_ROUTES: Route[] = [
   ROUTES.FAVORITES,
   ROUTES.PROFILE
 ];
+
+export const ROUTE_LABELS: Record<Route, string> = {
+  [ROUTES.DASHBOARD]: "Дашборд",
+  [ROUTES.MOVIES]: "Фильмы",
+  [ROUTES.ACTORS]: "Актёры",
+  [ROUTES.FAVORITES]: "Избранное",  
+  [ROUTES.PROFILE]: "Профиль",
+}
 
 // Если нужны разные роли, можно сделать объект
 /* export const ROUTE_PERMISSIONS = {

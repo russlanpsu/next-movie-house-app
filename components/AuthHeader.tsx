@@ -1,44 +1,30 @@
 import Link from "next/link"
 import { logout } from "@/app/actions"
-import { useSession } from "next-auth/react"
-//import { usePathname } from "next/navigation"
-import { ROUTES, PROTECTED_ROUTES, type Route } from "@/lib/auth/protected.routes"
+import { ROUTES, PROTECTED_ROUTES, type Route, ROUTE_LABELS } from "@/lib/auth/protected.routes"
 import { NavLink } from "./ui/NavLink"
 import { auth } from "@/lib/auth/auth"
 
-const ROUTE_LABELS: Record<Route, string> = {
-  //[ROUTES.ADMIN]: "Админ-панель",
-  [ROUTES.DASHBOARD]: "Дашборд",
-  [ROUTES.MOVIES]: "Фильмы",
-  [ROUTES.ACTORS]: "Актёры",
-  [ROUTES.FAVORITES]: "Избранное",  
-  [ROUTES.PROFILE]: "Профиль",
-}
+
 
 function routeLabel(route: Route): string {
   return (
-    ROUTE_LABELS[route] ||
+    ROUTE_LABELS[route] /* ||
     route
       .replace(/^\//, "")
       .split("/")
       .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ")
+      .join(" ") */
   )
 }
 
 export async function AuthHeader() {
-  // const { data: session } = useSession()
   const session = await auth();
   const isAuthenticated = !!session
-  
-  //const pathname = usePathname()
 
   const protectedRoutes = Object.values(PROTECTED_ROUTES)
   const routes = isAuthenticated
     ? Object.values(ROUTES)
     : Object.values(ROUTES).filter((x) => !protectedRoutes.includes(x))
-
-  //const isActive = (route: string) => pathname === route
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
@@ -98,23 +84,7 @@ export async function AuthHeader() {
               )}
             </div>
           </div>
-
-          {/* Mobile menu button (placeholder for future) */}
-          <button
-            className="md:hidden flex items-center justify-center p-2 rounded-md text-neutral-300 hover:bg-white/5 hover:text-white transition"
-            aria-label="Открыть меню"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              className="w-6 h-6"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+          
         </div>
       </nav>
     </header>
