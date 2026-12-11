@@ -11,7 +11,7 @@ import Image from 'next/image'
 
 import type { Movie, MovieDetails } from "tmdb-ts";
 import { FavButton2 } from "../shared/FavButton2";
-import { posterUrl } from "@/lib/tmdb/images";
+import { posterUrl, tmdbImageUrl } from "@/lib/tmdb/images";
 import Link from "next/link";
 
 
@@ -62,15 +62,13 @@ function MovieCardBase({
           <Link
             href={`/movies/${id}`}
           >
-            <img
-              className="movie-card__img"
-              src={posterUrl(poster_path)}
-              alt={`Постер фильма «${title}»`}
-              //loading="lazy"
-              // width={260}
-              // width={"100%"}
-              //height={340}
-              //width={500}
+            <Image
+              src={tmdbImageUrl(poster_path, 'w500')} 
+              alt={movie.title}
+              width={300}   
+              height={450}  
+              sizes="(max-width: 640px) 45vw, 300px" 
+              className="w-full h-auto object-cover rounded-lg"
             />
           </Link>
         ) : (
@@ -152,17 +150,7 @@ function MovieCardBase({
             ))}
           </ul>
         )}
-
-        <button
-          type="button"
-          className="movie-card__trailer"
-          onClick={() => onTrailerClick?.(movie)}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7 4l13 8-13 8z" />
-          </svg>
-          Трейлер
-        </button>
+        
       </div>
     </article>
   );

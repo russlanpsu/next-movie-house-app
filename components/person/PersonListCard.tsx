@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { profileUrl } from "@/lib/tmdb/images";
+import { profileUrl, tmdbImageUrl } from "@/lib/tmdb/images";
 import type { Person } from "tmdb-ts";
 
 interface PersonListCardProps {
@@ -14,10 +14,11 @@ export function PersonListCard({ actor }: PersonListCardProps) {
       className="person-card flex flex-col border border-gray-200 rounded-xl p-3 hover:border-blue-400 hover:shadow-md transition-all duration-200"
     >
       {actor.profile_path ? (
-        <Image
-          src={profileUrl(actor.profile_path, "w185")}
+        <Image          
+          src={tmdbImageUrl(actor.profile_path, "h632")}
           alt={actor.name}
           className="person-card__img w-full h-48 object-cover rounded-lg mb-2"
+          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 200px"
           width={200}
           height={300}
         />
