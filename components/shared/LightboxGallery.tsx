@@ -9,12 +9,13 @@ import "yet-another-react-lightbox/plugins/captions.css"
 import "yet-another-react-lightbox/plugins/counter.css"
 
 // Плагины — легкие функции, оставляем статическими импортами
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails"
+/* import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails"
 import Zoom from "yet-another-react-lightbox/plugins/zoom"
 import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen"
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow"
 import Captions from "yet-another-react-lightbox/plugins/captions"
-import Counter from "yet-another-react-lightbox/plugins/counter"
+import Counter from "yet-another-react-lightbox/plugins/counter" */
+import { LightboxProps } from "yet-another-react-lightbox"
 
 // Тяжёлый основной компонент лайтбокса грузится только на клиенте (ssr: false)
 const Lightbox = dynamic(
@@ -37,6 +38,7 @@ export interface LightboxGalleryProps {
   imageClassName?: string
   /** Alt-текст миниатюр; к нему добавляется номер, если картинок больше одной */
   alt?: string
+  plugins?: LightboxProps["plugins"]
 }
 
 // Значения по умолчанию — горизонтальная лента миниатюр
@@ -51,6 +53,7 @@ export default function LightboxGallery({
   className = DEFAULT_CONTAINER,
   itemClassName = DEFAULT_ITEM,
   imageClassName = DEFAULT_IMAGE,
+  plugins,
   alt = "Изображение",
 }: LightboxGalleryProps) {
   // -1 — лайтбокс закрыт, иначе индекс открытой картинки
@@ -94,7 +97,8 @@ export default function LightboxGallery({
         close={() => setIndex(-1)}
         slides={slides}
         on={{ view: ({ index: current }) => setIndex(current) }}
-        plugins={[Captions, Counter, Fullscreen, Slideshow, Thumbnails, Zoom]}
+        //plugins={[Captions, Counter, Fullscreen, Slideshow, Thumbnails, Zoom]}
+        plugins={plugins}
       />
     </>
   )

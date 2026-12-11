@@ -7,6 +7,8 @@
   --mc-chip-text: #d5d6da;
   --mc-accent: #f2b84b;
   --mc-poster: #2b4a6f;
+  /* фиксированная высота карточки, чтобы не скакала в зависимости от контента */
+  --mc-card-height: 480px;
 
   display: flex;
   flex-direction: column;
@@ -16,6 +18,7 @@
   color: var(--mc-text);
   font-family: Manrope, system-ui, sans-serif;
   transition: transform 0.2s ease;
+  height: var(--mc-card-height);
 }
 
 .movie-card:hover {
@@ -106,12 +109,15 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex: 1;
+  min-height: 0;
 }
 
 .movie-card__head {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-height: 0;
 }
 
 .movie-card__title {
@@ -122,6 +128,11 @@
   text-align: left;
   font: 700 17px/1.3 Manrope, sans-serif;
   color: var(--mc-text);
+  /* название не переносится на третью строку — обрезается троеточием */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .movie-card__title--link {
@@ -140,20 +151,27 @@
 
 .movie-card__genres {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  margin: 0;
+  margin: auto 0 0 0;
   padding: 0;
   list-style: none;
 }
 
 .movie-card__chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 160px;
+  box-sizing: border-box;
   padding: 6px 10px;
   border-radius: 999px;
   background: var(--mc-chip);
   color: var(--mc-chip-text);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .movie-card__trailer {
